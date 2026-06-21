@@ -1,0 +1,101 @@
+import java.util.*;
+import java.io.*;
+
+public class StudentManager {
+
+    static ArrayList<Student> students = new ArrayList<>();
+    static HashMap<Integer, Student> studentMap = new HashMap<>();
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        while (true) {
+
+            System.out.println("\n===== Student Grade Manager =====");
+            System.out.println("1. Add Student");
+            System.out.println("2. View Students");
+            System.out.println("3. Search Student");
+            System.out.println("4. Save to File");
+            System.out.println("5. Exit");
+
+            System.out.print("Enter choice: ");
+            int choice = sc.nextInt();
+
+            switch (choice) {
+
+                case 1:
+                    try {
+                        System.out.print("ID: ");
+                        int id = sc.nextInt();
+
+                        sc.nextLine();
+
+                        System.out.print("Name: ");
+                        String name = sc.nextLine();
+
+                        System.out.print("Grade: ");
+                        double grade = sc.nextDouble();
+
+                        Student s = new Student(id, name, grade);
+
+                        students.add(s);
+                        studentMap.put(id, s);
+
+                        System.out.println("Student Added!");
+
+                    } catch (Exception e) {
+                        System.out.println("Invalid Input!");
+                        sc.nextLine();
+                    }
+                    break;
+
+                case 2:
+                    for (Student s : students) {
+                        System.out.println(s);
+                    }
+                    break;
+
+                case 3:
+                    System.out.print("Enter ID: ");
+                    int id = sc.nextInt();
+
+                    if (studentMap.containsKey(id)) {
+                        System.out.println(studentMap.get(id));
+                    } else {
+                        System.out.println("Student Not Found!");
+                    }
+                    break;
+
+                case 4:
+                    saveToFile();
+                    break;
+
+                case 5:
+                    System.out.println("Thank You!");
+                    return;
+
+                default:
+                    System.out.println("Invalid Choice");
+            }
+        }
+    }
+
+    static void saveToFile() {
+
+        try {
+            FileWriter fw = new FileWriter("students.txt");
+
+            for (Student s : students) {
+                fw.write(s.toString() + "\n");
+            }
+
+            fw.close();
+
+            System.out.println("Data Saved!");
+
+        } catch (IOException e) {
+            System.out.println("File Error!");
+        }
+    }
+}
